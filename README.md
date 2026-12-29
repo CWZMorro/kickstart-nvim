@@ -1,3 +1,9 @@
+# Custom Neovim Configuration
+
+This is my custom Neovim configuration, built on top of [`kickstart.nvim`](https://github.com/nvim-lua/kickstart.nvim).
+
+---
+
 # kickstart.nvim
 
 ## Introduction
