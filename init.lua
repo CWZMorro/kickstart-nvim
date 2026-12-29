@@ -804,6 +804,7 @@ do
   local ensure_installed = vim.tbl_keys(servers or {})
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
+    'jdtls', -- Java LSP (launched by lua/plugins/jdtls.lua via nvim-jdtls)
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -1001,38 +1002,23 @@ do
 end
 
 -- ============================================================
--- SECTION 10: OPTIONAL EXAMPLES / NEXT STEPS
--- kickstart.plugins.* examples
+-- SECTION 10: PLUGINS & CUSTOM MODULES
 -- ============================================================
 do
-  -- The following comments only work if you have downloaded the kickstart repo, not just copy pasted the
-  -- init.lua. If you want these files, they are in the repository, so you can just download them and
-  -- place them in the correct locations.
+  -- Optional starter modules from kickstart (uncomment any you want to enable,
+  -- or move them into `lua/plugins/` to auto-load):
+  --
+  -- require 'kickstart.debug'
+  -- require 'kickstart.indent_line'
+  -- require 'kickstart.lint'
+  -- require 'kickstart.autopairs'
+  -- require 'kickstart.neo-tree'
 
-  -- NOTE: Next step on your Neovim journey: Add/Configure additional plugins for Kickstart
-  --
-  --  Here are some example plugins that I've included in the Kickstart repository.
-  --  Uncomment any of the lines below to enable them (you will need to restart nvim).
-  --
-  -- require 'kickstart.plugins.debug'
-  -- require 'kickstart.plugins.indent_line'
-  -- require 'kickstart.plugins.lint'
-  -- require 'kickstart.plugins.autopairs'
-  -- require 'kickstart.plugins.neo-tree'
+  -- Auto-load third-party plugins from `lua/plugins/*.lua`
+  require 'plugins'
 
-  -- NOTE: You can add your own plugins, configuration, etc. in `lua/custom/plugins/*.lua`.
-  --
-  -- For independent modules, uncomment the convenience loader:
-  -- require 'custom.plugins'
-  --
-  -- `custom.plugins` automatically loads files from that directory, but their
-  -- order is unspecified. If plugins depend on each other, keep them in the same
-  -- file and put their `vim.pack.add()` and `setup()` calls in the required order.
-  --
-  -- If separate modules need a specific order, require them explicitly instead:
-  -- require 'custom.plugins.colorscheme'
-  -- require 'custom.plugins.ui'
-  -- require 'custom.plugins.git'
+  -- Auto-load your own plugins/scripts from `lua/custom/*.lua`
+  require 'custom'
 end
 
 -- The line beneath this is called `modeline`. See `:help modeline`
